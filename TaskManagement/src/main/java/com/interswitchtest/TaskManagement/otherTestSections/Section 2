@@ -1,0 +1,43 @@
+ Section 2(Task 1)
+
+Micro Service for E-commerce
+ . User Service   --> hande user accounts, roles
+ . Product Service  --> CRUD on products
+ . Order Service --> order lifecycle on products
+ . Payment Service -- > integrate with payment gateways to handle payment of products
+ . Notification --> emails,SMS, push notification
+
+
+ Service Communication:
+ The Services can communicate with each other via any of this.
+  . Synchronous  ---> REST
+  . Async ----> Kafka/Rabbitmq for events
+
+
+ Data & caching:
+  .RDBMS for transactions(psotgres,MySql,MsSql)
+  . Redis for caching
+
+
+Section 2(Task 2)
+ Identity and Authorization Service
+
+   . Authentication:
+         username/password: this is a basic authentication, we check to ascertain the authenticty of the user via username and password.
+         Ouath: here we leave the authentication to a 3rd party provider. eg social media login
+         Jwt: we generate a secrete token and it is added to the headers of every request to ascertain the user is authenticated cause REST is stateless.
+
+     Authorization:
+          before a user accesses any resource we have to make sure he is authorized to do so. user are given different roles and permission, before we grant access we validate their role and permission
+
+     Token management: We can also use API keys ,JWT, refresh token to authenticate users
+
+     Service Communication : The Api Gateway is like an entry point, so it validates each request via any one we use e.g jwt,token, and routes the request to the service that handle it.
+
+     Scaling: we can scale horizontally by adding instances of our services, then we use the load balancer to route request.
+
+     Security:
+     make use of HTTPS, rate limit to prevent api abuse,
+      ensure we do not store sensitive data in plain text,
+      make use of prepared statement to prevent sql injection
+      proper audit logs and montoring via Prometheus,grafana ...
